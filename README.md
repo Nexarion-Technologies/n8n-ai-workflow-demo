@@ -40,6 +40,31 @@ flowchart LR
 The mock service is reachable only on the Compose network. n8n is bound to
 `127.0.0.1`, and the committed workflow export remains inactive.
 
+## See it running
+
+Captured from a disposable n8n 2.30.7 instance started by this repository docker-compose.yml, then destroyed. The AI service is the deterministic mock in mock_service/ (it reports model synthetic-rule-model-v2), not a hosted model. No private workflow, credential or account is shown.
+
+![The synthetic workflow in a disposable local n8n instance](docs/images/screenshots/workflow-canvas.png)
+*The synthetic workflow in a disposable local n8n instance: bounded intake, validation, mock service call and three explicit terminal responses.*
+
+![A real execution of the accepted path (HTTP 200)](docs/images/screenshots/execution-accepted-200.png)
+*A real execution of the accepted path (HTTP 200).*
+
+![A real execution of the rejected-input path (HTTP 400)](docs/images/screenshots/execution-rejected-input-400.png)
+*A real execution of the rejected-input path (HTTP 400).*
+
+![A real execution of the invalid-service-response path (HTTP 502)](docs/images/screenshots/execution-rejected-service-502.png)
+*A real execution of the invalid-service-response path (HTTP 502).*
+
+![Node output of the accepted execution](docs/images/screenshots/node-output-accepted-evidence.png)
+*Node output of the accepted execution: trace ID, source revisions, content hashes and response fingerprint.*
+
+![Runtime proof run](docs/images/screenshots/runtime-proof-run.png)
+*Runtime proof run: three scenarios submitted to the webhook, evidence and security scan validated, tests pass.*
+
+![Animated walkthrough of the workflow and its three executions](docs/images/screenshots/walkthrough.gif)
+*Walkthrough assembled from the captures above.*
+
 ## Quick start
 
 Prerequisites: Docker with Compose, Python 3.11+, and Node.js for Code-node
